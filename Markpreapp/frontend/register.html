@@ -1,0 +1,79 @@
+<html>
+<head>
+    <style>
+     body{
+        background-color: rgb(206, 255, 127);
+        height:100vh;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+     }
+     .register-box{
+        background-color: rgb(233, 233, 233);
+        padding: 2rem;
+        border-radius: 5rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 500px;
+     }
+     input[type="text"],
+     input[type="email"],
+     input[type="password"]{
+        padding: 10px;
+        width: 500px;
+        border:2px solid black;
+        border-radius: 3px;
+        margin-bottom: 5px;
+        font-size: 16px;
+     }
+     button{
+        padding: 10px 20px;
+        background-color:green;
+        color:aquamarine;
+        width:100% ;
+        max-width:500px ;
+        border-radius:5px;
+        font-size:16px;
+        cursor:pointer;
+     }
+     button:hover{
+        background-color: blueviolet;
+        color:black;
+     }
+    </style>
+</head>
+<body>
+    <div class="Register-box">
+    <form id="RegisterForm">
+        <h1 style="color:blue">Register Form</h1>
+        <input type="text"  id ="name"  placeholder="Enter your name"><br/>
+        <input type="email" id="emailid"  placeholder="Enter email id"><br/>
+        <input type="password" id="password" placeholder="Enter your password"><br/>
+        <button type="submit">Register</button>
+    </form>
+    <a href="index.html">Already registered! SignIn</a>
+    </div>
+    <script>
+      document.getElementById("RegisterForm").addEventListener("Submit",
+      async function(e){e.preventDefault();
+        let name=document.getElementById("name").value;
+        let emailid=document.getElementById("emailid").value;
+        let password=document.getElementById("password").value;
+         let response=await fetch(
+            "http://localhost:8000/register",
+        {method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,email,password})
+      })
+      let result=await response.json();
+      if(response.ok){
+        alert("Registration successfull");
+        window.location.href="index.html";
+      }
+      else{
+        alert("Something went wrong")
+      }
+      })
+      </script>
+      </body>
+</html>
